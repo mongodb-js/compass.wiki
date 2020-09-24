@@ -1,5 +1,3 @@
-# Connectivity debug scripts
-
 What follows is a script that can be uses to debug connectivity and isolate the root cause of issues directly inside Compass.
 
 ## Usage
