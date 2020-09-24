@@ -5,7 +5,7 @@ What follows is a script that can be uses to debug connectivity and isolate the 
 ## Usage
 
 1. Open `DevTools` in compass.
-2. Copy/paste the script below in the console.
+2. Copy/paste the [script](#script) below in the console.
 3. Run one of the available test, ie. `connectivityTests.testNativeDriverUri('mongodb://localhost:27017')`.
 4. Wait for the test to print `"Done. Test succeeded."`. If that message is not printed the connection was not established correctly.
 
