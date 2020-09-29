@@ -83,7 +83,7 @@ connectivityTests.testConnectionModelAttributes({
 
 #### `testNativeDriverUri(connectionString, driverOptions)`
 
-Tests the connection using the same node.js driver and default options as the Compass does. Default driver options are: 
+Tests the connection using the same node.js driver and default options as the Compass does. Default driver options are:
 
 ``` js
 {
@@ -106,10 +106,31 @@ Overriding driver options:
 connectivityTests.testNativeDriverUri('mongodb://localhost:27017', { useUnifiedTopology: false })`;
 ```
 
+#### `testNativeDriverKerberos({ principal, server, database, gssapiServiceName }, driverOptions)`
+
+This a wrapper around `testNativeDriverUri` to simplify testing of kerberos connection.
+
+##### Usage & Examples
+
+```
+connectivityTests.testNativeDriverKerberos(
+  {
+    principal: 'user123@EXAMPLE.COM',
+    server: 'localhost',
+    gssapiServiceName: 'mongodb'
+  },
+  { useUnifiedTopology: true }
+);
+```
+
 ## Script
 
 ``` js
 connectivityTests = (() => {
+  console.log('using driver version:', require('mongodb/package.json').version);
+  console.log('using mongodb-connection-model version:', require('mongodb-connection-model/package.json').version);
+  console.log('using kerberos extension version:', require('kerberos/package.json').version);
+
   const util = require('util');
   const { MongoClient } = require('mongodb');
   const Connection = require('mongodb-connection-model');
@@ -163,10 +184,21 @@ connectivityTests = (() => {
     await testAndCloseClient(client);
   }
 
+  async function testNativeDriverKerberos({principal, server, gssapiServiceName} = {}, driverOptions = {}) {
+    const uri = require('util').format(
+      'mongodb://%s@%s/kerberos?authMechanism=GSSAPI&gssapiServiceName=%s',
+      encodeURIComponent(principal), server, gssapiServiceName
+    );
+
+    console.log('uri =', uri);
+    await testNativeDriverUri(uri, driverOptions);
+  }
+
   return {
     testConnectionModelAttributes,
     testConnectionModelUri,
-    testNativeDriverUri
+    testNativeDriverUri,
+    testNativeDriverKerberos
   };
 })();
 ```
