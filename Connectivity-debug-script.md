@@ -112,7 +112,7 @@ Utility to build a connection string with proper characters escaping.
 
 ##### Usage & Examples
 
-```
+``` js
 uri = connectivityTests.buildConnectionString(
   'mongodb://localhost:27017/database', 
   {
