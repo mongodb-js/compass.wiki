@@ -184,21 +184,37 @@ connectivityTests = (() => {
     await testAndCloseClient(client);
   }
 
-  async function testNativeDriverKerberos({principal, server, gssapiServiceName} = {}, driverOptions = {}) {
-    const uri = require('util').format(
-      'mongodb://%s@%s/kerberos?authMechanism=GSSAPI&gssapiServiceName=%s',
-      encodeURIComponent(principal), server, gssapiServiceName
-    );
+  function buildConnectionString(connectionString, options = {}) {
+    const {
+      username,
+      password,
+      searchParams
+    } = options;
 
-    console.log('uri =', uri);
-    await testNativeDriverUri(uri, driverOptions);
+    const connectionStringUrl = new URL(connectionString);
+
+    if (username) {
+      connectionStringUrl.username = username;
+    }
+
+    if (password) {
+      connectionStringUrl.password = password;
+    }
+
+    if (searchParams) {
+      for (const [name, value] of Object.entries(searchParams)) {
+        connectionStringUrl.searchParams.append(name, value);
+      }
+    }
+
+    return connectionStringUrl.toString();
   }
 
   return {
     testConnectionModelAttributes,
     testConnectionModelUri,
     testNativeDriverUri,
-    testNativeDriverKerberos
+    buildConnectionString
   };
 })();
 ```
