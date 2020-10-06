@@ -106,22 +106,28 @@ Overriding driver options:
 connectivityTests.testNativeDriverUri('mongodb://localhost:27017', { useUnifiedTopology: false })`;
 ```
 
-#### `testNativeDriverKerberos({ principal, server, database, gssapiServiceName }, driverOptions)`
+#### `buildConnectionString(connectionString, { username, password?, searchParams })`
 
-This a wrapper around `testNativeDriverUri` to simplify testing of kerberos connection.
+Utility to build a connection string with proper characters escaping.
 
 ##### Usage & Examples
 
 ```
-connectivityTests.testNativeDriverKerberos(
+uri = connectivityTests.buildConnectionString(
+  'mongodb://localhost:27017/database', 
   {
-    principal: 'user123@EXAMPLE.COM',
-    server: 'localhost',
-    gssapiServiceName: 'mongodb'
-  },
-  { useUnifiedTopology: true }
-);
+    username: 'principal@MY.ORG',
+    searchParams: {
+      authMechanism: 'GSSAPI',
+      gssapiServiceName: 'mongodb'
+    }
+  }
+)
+
+connectivityTests.testNativeDriverUri(uri);
 ```
+
+This would connect to `mongodb://principal%40MY.ORG@localhost:27017/database?authMechanism=GSSAPI&gssapiServiceName=mongodb`;
 
 ## Script
 
