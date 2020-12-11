@@ -16,7 +16,7 @@ Tests the connection simulating the process happening in Compass when connecting
 ##### Usage & Examples
 
 ``` js
-connectivityTests.testConnectionModelUri('mongodb://localhost:27017')`;
+connectivityTests.testConnectionModelUri('mongodb://localhost:27017');
 ```
 
 #### `testConnectionModelAttributes(attributes)`
@@ -39,7 +39,7 @@ connectivityTests.testConnectionModelAttributes({
     }
   ],
   "authStrategy": "NONE"
-})`;
+});
 ```
 
 Kerberos:
@@ -97,13 +97,13 @@ Tests the connection using the same node.js driver and default options as the Co
 ##### Usage & Examples
 
 ``` js
-connectivityTests.testNativeDriverUri('mongodb://localhost:27017')`;
+connectivityTests.testNativeDriverUri('mongodb://localhost:27017');
 ```
 
 Overriding driver options:
 
 ``` js
-connectivityTests.testNativeDriverUri('mongodb://localhost:27017', { useUnifiedTopology: false })`;
+connectivityTests.testNativeDriverUri('mongodb://localhost:27017', { useUnifiedTopology: false });
 ```
 
 #### `buildConnectionString(connectionString, { username, password?, searchParams })`
